@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Владимир «Мелкий» — Трансформация</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: #1a1f2b;
+      font-family: 'Montserrat', sans-serif;
+      color: #d0d3d8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem 6rem; /* дополнительное место внизу */
+      position: relative;
+    }
+
+    /* ---------- ФОН: КАМЕННАЯ КЛАДКА ---------- */
+    .stone-wall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="%231a1f2b"/><path d="M0 100 L200 100 M100 0 L100 200 M0 50 L200 50 M0 150 L200 150 M50 0 L50 200 M150 0 L150 200" stroke="%233a4458" stroke-width="1" opacity="0.4"/><rect x="10" y="10" width="80" height="40" fill="none" stroke="%234a5566" stroke-width="1.5" opacity="0.5"/><rect x="110" y="60" width="80" height="40" fill="none" stroke="%234a5566" stroke-width="1.5" opacity="0.5"/><rect x="10" y="110" width="80" height="40" fill="none" stroke="%234a5566" stroke-width="1.5" opacity="0.5"/><rect x="110" y="150" width="80" height="40" fill="none" stroke="%234a5566" stroke-width="1.5" opacity="0.5"/></svg>');
+      background-size: 200px 200px;
+      z-index: 0;
+      pointer-events: none;
+      animation: moveStones 60s linear infinite;
+    }
+
+    @keyframes moveStones {
+      0% { background-position: 0 0; }
+      100% { background-position: 200px 200px; }
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 30%, rgba(26,31,43,0.6), rgba(26,31,43,0.9));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ---------- ДВИЖУЩИЕСЯ ГАНТЕЛИ ПО ПОЛУ ---------- */
+    .dumbbells-floor {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 160px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .dumbbell {
+      position: absolute;
+      bottom: 10px;
+      width: 120px;
+      height: 50px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 50"><rect x="10" y="15" width="30" height="20" rx="3" fill="none" stroke="%234a90d9" stroke-width="2" opacity="0.25"/><rect x="80" y="15" width="30" height="20" rx="3" fill="none" stroke="%234a90d9" stroke-width="2" opacity="0.25"/><rect x="40" y="20" width="40" height="10" rx="2" fill="none" stroke="%234a90d9" stroke-width="2" opacity="0.25"/></svg>') no-repeat center;
+      background-size: contain;
+      opacity: 0.3;
+      animation: rollDumbbell linear infinite;
+    }
+
+    @keyframes rollDumbbell {
+      0% { transform: translateX(-150px) rotate(0deg); }
+      100% { transform: translateX(calc(100vw + 150px)) rotate(360deg); }
+    }
+
+    /* ---------- ПАДАЮЩИЕ КУПЮРЫ ---------- */
+    .money-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .money-bill {
+      position: absolute;
+      top: -60px;
+      color: rgba(180, 210, 255, 0.7);
+      font-size: 18px;
+      animation: moneyFall linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 3px rgba(74,144,217,0.3));
+    }
+
+    @keyframes moneyFall {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(110vh) rotate(180deg) scale(0.7);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- КОНТЕНТ ---------- */
+    .header, .content-wrapper, .extra-block {
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #4a90d9;
+      text-shadow: 0 0 20px rgba(74,144,217,0.5);
+      margin-bottom: 0.5rem;
+    }
+    .header .subtitle {
+      font-size: 1.3rem;
+      color: #a0a8b4;
+      margin-bottom: 1rem;
+    }
+
+    .content-wrapper {
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .toggle-buttons {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .toggle-btn {
+      background: rgba(74,144,217,0.08);
+      border: 2px solid #4a90d9;
+      color: #4a90d9;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 0.8rem 2.8rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .toggle-btn.active {
+      background: #4a90d9;
+      color: #fff;
+      box-shadow: 0 0 25px rgba(74,144,217,0.7);
+      transform: scale(1.05);
+    }
+    .toggle-btn:not(.active):hover {
+      background: rgba(74,144,217,0.2);
+    }
+
+    .panel-container {
+      position: relative;
+      width: 100%;
+      min-height: 550px;   /* достаточно высоко для любых фото */
+      margin-bottom: 2rem;
+    }
+
+    .panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+    .panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .panel-image {
+      flex: 1 1 280px;
+      text-align: center;
+    }
+    .panel-image img {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      border: 3px solid #4a90d9;
+    }
+
+    .panel-text {
+      flex: 1 1 320px;
+      color: #c0c7d1;
+      font-size: 1.15rem;
+      line-height: 1.8;
+    }
+    .panel-text h3 {
+      font-size: 2.2rem;
+      color: #4a90d9;
+      margin-bottom: 1.2rem;
+      letter-spacing: 2px;
+    }
+
+    /* ---------- БЛОК С КНОПКОЙ (очень низко) ---------- */
+    .extra-block {
+      max-width: 700px;
+      text-align: center;
+      margin-top: 8rem;       /* огромный отступ сверху */
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease;
+    }
+    .extra-block p {
+      font-size: 1.3rem;
+      color: #b0b8c1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #4a90d9;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 2px;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 8px 20px rgba(74,144,217,0.5);
+    }
+    .contact-btn:hover {
+      background: #3a7bc8;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(74,144,217,0.7);
+    }
+    .contact-btn .icon {
+      font-size: 1.8rem;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2.5rem; }
+      .toggle-btn { font-size: 1.1rem; padding: 0.6rem 1.8rem; }
+      .panel { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stone-wall"></div>
+  <div class="dumbbells-floor" id="dumbbellsFloor"></div>
+  <div class="money-container" id="moneyContainer"></div>
+
+  <div class="header">
+    <h1>ВЛАДИМИР «МЕЛКИЙ»</h1>
+    <p class="subtitle">Мелкий билдер • Онлайн тренер • Мотиватор</p>
+  </div>
+
+  <div class="content-wrapper">
+
+    <div class="toggle-buttons">
+      <button class="toggle-btn active" id="beforeBtn">До</button>
+      <button class="toggle-btn" id="afterBtn">После</button>
+    </div>
+
+    <div class="panel-container">
+
+      <!-- ПАНЕЛЬ "ДО" -->
+      <div class="panel visible" id="beforePanel">
+        <div class="panel-image">
+          <img src="photo1.jpg" alt="Владимир в начале пути">
+        </div>
+        <div class="panel-text">
+          <h3>Я В НАЧАЛЕ ПУТИ</h3>
+          <p>
+            Как можно заметить, результат очень мал. Я тогда решаюсь обращать внимание на питание,
+            восстановление и усиление. Тренировки становятся системой, а не случайностью.
+            Первые шаги самые трудные, но именно они закладывают фундамент будущей мощи.
+          </p>
+        </div>
+      </div>
+
+      <!-- ПАНЕЛЬ "ПОСЛЕ" -->
+      <div class="panel" id="afterPanel">
+        <div class="panel-image">
+          <img src="photo2.jpg" alt="Владимир сейчас">
+        </div>
+        <div class="panel-text">
+          <h3>Я СЕЙЧАС</h3>
+          <p>
+            Как можно заметить, я кардинально изменился. За всем следил: питание, сон, тренировки –
+            нагружал себя до конца. Результат есть и будет.
+            Если у вас проявится хоть чуть-чуть маленькое желание начать изменять себя в лучшую сторону,
+            не пропускайте его. Желание должно быть с вами, и если оно чуть появилось –
+            если хочешь хорошо измениться, заходи за мной 🔥
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="extra-block">
+    <p>Если ты хочешь становиться всё лучше и лучше и мочить конкурентов со мной — заходи сюда!</p>
+    <a href="https://t.me/CHASHKINBB" class="contact-btn" target="_blank">
+      <span class="icon">✈️</span> ТВОЙ ПУТЬ
+    </a>
+  </div>
+
+  <script>
+    const beforeBtn = document.getElementById('beforeBtn');
+    const afterBtn = document.getElementById('afterBtn');
+    const beforePanel = document.getElementById('beforePanel');
+    const afterPanel = document.getElementById('afterPanel');
+
+    function showBefore() {
+      beforePanel.classList.add('visible');
+      afterPanel.classList.remove('visible');
+      beforeBtn.classList.add('active');
+      afterBtn.classList.remove('active');
+    }
+
+    function showAfter() {
+      afterPanel.classList.add('visible');
+      beforePanel.classList.remove('visible');
+      afterBtn.classList.add('active');
+      beforeBtn.classList.remove('active');
+    }
+
+    beforeBtn.addEventListener('click', showBefore);
+    afterBtn.addEventListener('click', showAfter);
+
+    const floor = document.getElementById('dumbbellsFloor');
+    for (let i = 0; i < 4; i++) {
+      const dumbbell = document.createElement('div');
+      dumbbell.classList.add('dumbbell');
+      dumbbell.style.animationDuration = (10 + Math.random() * 10) + 's';
+      dumbbell.style.animationDelay = Math.random() * 10 + 's';
+      dumbbell.style.bottom = (10 + Math.random() * 40) + 'px';
+      floor.appendChild(dumbbell);
+    }
+
+    const moneyContainer = document.getElementById('moneyContainer');
+    const billSymbols = ['💵', '💶', '💷', '💴', '💰', '🪙'];
+    function createBill() {
+      const bill = document.createElement('div');
+      bill.classList.add('money-bill');
+      bill.textContent = billSymbols[Math.floor(Math.random() * billSymbols.length)];
+      bill.style.left = Math.random() * 100 + '%';
+      bill.style.fontSize = (16 + Math.random() * 20) + 'px';
+      bill.style.animationDuration = (6 + Math.random() * 8) + 's';
+      bill.style.animationDelay = Math.random() * 5 + 's';
+      moneyContainer.appendChild(bill);
+      bill.addEventListener('animationend', () => {
+        bill.remove();
+        createBill();
+      });
+    }
+    for (let i = 0; i < 12; i++) {
+      setTimeout(createBill, Math.random() * 3000);
+    }
+  </script>
+
+</body>
+</html>
